@@ -1,0 +1,27 @@
+import React, { useEffect, useState } from "react";
+
+function App() {
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    fetch("https://fakestoreapi.com/products")
+      .then(res => res.json())
+      .then(data => setProducts(data));
+  }, []);
+
+  return (
+    <div>
+      <h1>Lista produktów</h1>
+
+      {products.map(product => (
+        <div key={product.id} style={{border:"1px solid gray", margin:"10px", padding:"10px"}}>
+          <h3>{product.title}</h3>
+          <img src={product.image} width="100" alt="" />
+          <p>{product.price} $</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default App;
